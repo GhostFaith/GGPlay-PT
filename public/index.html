@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GG Play PT — Filmes, Séries e Animação em Português de Portugal (PT-PT)</title>
+  <meta name="description" content="Addon Stremio para Filmes, Séries e Animação em Português de Portugal (PT-PT) com streams rápidos HTTP/HLS diretos e produções nacionais.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #070b12;
+      --bg-card: rgba(15, 23, 42, 0.75);
+      --border: rgba(255, 255, 255, 0.1);
+      --pt-gold: #f59e0b;
+      --accent: #38bdf8;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg-dark);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 20px;
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 860px;
+      width: 100%;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .badge-pt {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(245, 158, 11, 0.15);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      color: #fbbf24;
+      padding: 6px 16px;
+      border-radius: 9999px;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-size: 2.75rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 12px;
+      background: linear-gradient(135deg, #ffffff 30%, #94a3b8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-subtitle {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      max-width: 650px;
+      margin: 0 auto;
+    }
+    .action-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px;
+      backdrop-filter: blur(16px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+      margin-bottom: 36px;
+      text-align: center;
+    }
+    .cta-group {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      max-width: 480px;
+      margin: 0 auto 24px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 16px 28px;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      border: none;
+    }
+    .btn-install {
+      background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+      color: #ffffff;
+      box-shadow: 0 8px 24px rgba(2, 132, 199, 0.35);
+    }
+    .btn-install:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(2, 132, 199, 0.5);
+    }
+    .btn-copy {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-copy:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+    .manifest-box {
+      background: rgba(0, 0, 0, 0.4);
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-family: monospace;
+      font-size: 13px;
+      color: #38bdf8;
+      word-break: break-all;
+      user-select: all;
+    }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+      margin-bottom: 36px;
+    }
+    .feature-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+    }
+    .feature-icon {
+      font-size: 28px;
+      margin-bottom: 12px;
+    }
+    .feature-title {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: #ffffff;
+    }
+    .feature-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+    .steps-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px;
+      margin-bottom: 36px;
+    }
+    .steps-title {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+    .step-row {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 16px;
+      align-items: flex-start;
+    }
+    .step-number {
+      background: #0284c7;
+      color: white;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+    .step-content {
+      font-size: 15px;
+      color: #cbd5e1;
+    }
+    footer {
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: auto;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge-pt">🇵🇹 Conteúdos em Português de Portugal</div>
+      <h1>GG Play PT Stremio Addon</h1>
+      <p class="hero-subtitle">Filmes, Séries e Animação dobrados em PT-PT e produções do Cinema Nacional português com streams diretos de alta velocidade.</p>
+    </header>
+
+    <div class="action-card">
+      <div class="cta-group">
+        <a id="btnInstall" href="#" class="btn btn-install">
+          🚀 Instalar no Stremio
+        </a>
+        <button id="btnCopy" class="btn btn-copy" onclick="copyManifest()">
+          📋 Copiar Link do Manifest
+        </button>
+      </div>
+
+      <div class="manifest-box" id="manifestUrlText">
+        A carregar endereço do manifest...
+      </div>
+    </div>
+
+    <div class="features-grid">
+      <div class="feature-item">
+        <div class="feature-icon">🧸</div>
+        <div class="feature-title">Animação & Kids PT-PT</div>
+        <div class="feature-desc">Todos os clássicos Disney, Pixar, DreamWorks, animes e desenhos animados com dobragem autêntica em Português de Portugal.</div>
+      </div>
+
+      <div class="feature-item">
+        <div class="feature-icon">🍿</div>
+        <div class="feature-title">Cinema Português</div>
+        <div class="feature-desc">Grandes filmes nacionais como Balas & Bolinhos, Variações, Capitães de Abril, O Pátio das Cantigas e produções portuguesas.</div>
+      </div>
+
+      <div class="feature-item">
+        <div class="feature-icon">📺</div>
+        <div class="feature-title">Séries & Novelas</div>
+        <div class="feature-desc">Produções televisivas nacionais e séries de ficção de Portugal organizadas por temporadas e episódios.</div>
+      </div>
+
+      <div class="feature-item">
+        <div class="feature-icon">⚡</div>
+        <div class="feature-title">Streams HTTP / HLS Rápidos</div>
+        <div class="feature-desc">Streams diretos alojados em CDN Cloudflare de alta velocidade. Sem necessidade de torrents, P2P ou extensões de terceiros.</div>
+      </div>
+
+      <div class="feature-item">
+        <div class="feature-icon">🔒</div>
+        <div class="feature-title">Segurança & Privacidade</div>
+        <div class="feature-desc">Proteção contra ataques SSRF, tokens assinados criptograficamente com HMAC-SHA256 e rate limiting inteligente.</div>
+      </div>
+
+      <div class="feature-item">
+        <div class="feature-icon">📱</div>
+        <div class="feature-title">Compatibilidade Total</div>
+        <div class="feature-desc">Funciona em Smart TV (Android TV / Fire TV), Telemóvel (Android / iOS), Computador (Windows / Mac / Linux) e Web.</div>
+      </div>
+    </div>
+
+    <div class="steps-card">
+      <h2 class="steps-title">Como Instalar no Stremio</h2>
+      
+      <div class="step-row">
+        <div class="step-number">1</div>
+        <div class="step-content">Se estiver no computador ou telemóvel com o Stremio aberto, clique no botão azul <strong>"Instalar no Stremio"</strong> acima.</div>
+      </div>
+
+      <div class="step-row">
+        <div class="step-number">2</div>
+        <div class="step-content">Em Smart TVs ou consolas, clique em <strong>"Copiar Link do Manifest"</strong>.</div>
+      </div>
+
+      <div class="step-row">
+        <div class="step-number">3</div>
+        <div class="step-content">No Stremio, aceda à aba dos <strong>Addons</strong> (ícone do puzzle 🧩), cole o link na barra de pesquisa e clique em <strong>Instalar</strong>.</div>
+      </div>
+    </div>
+
+    <footer>
+      GG Play PT Stremio Addon &copy; 2026 • Desenvolvido para a comunidade portuguesa.
+    </footer>
+  </div>
+
+  <script>
+    const currentOrigin = window.location.origin;
+    const manifestUrl = currentOrigin + '/manifest.json';
+    const stremioUrl = 'stremio://' + window.location.host + '/manifest.json';
+
+    document.getElementById('manifestUrlText').innerText = manifestUrl;
+    document.getElementById('btnInstall').href = stremioUrl;
+
+    function copyManifest() {
+      navigator.clipboard.writeText(manifestUrl).then(() => {
+        const btn = document.getElementById('btnCopy');
+        const orig = btn.innerText;
+        btn.innerText = '✅ Link Copiado!';
+        btn.style.borderColor = '#10b981';
+        btn.style.color = '#10b981';
+        setTimeout(() => {
+          btn.innerText = orig;
+          btn.style.borderColor = '';
+          btn.style.color = '';
+        }, 2500);
+      });
+    }
+  </script>
+</body>
+</html>
