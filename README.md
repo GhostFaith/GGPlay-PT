@@ -1,90 +1,90 @@
 # GG Play PT (Stremio Addon PT-PT) 🇵🇹🎬🧸
 
-> **Addon Stremio de alto desempenho para Filmes, Séries e Animação em Português de Portugal (PT-PT) e Cinema Nacional**, com suporte a streams diretos HTTP/HLS e arquitetura de segurança de nível empresarial.
+> **High-performance Stremio Addon for Movies, Series, and Animation in European Portuguese (PT-PT) and Portuguese Cinema**, featuring direct HTTP/HLS streams and enterprise-grade security architecture.
 
 ---
 
-## 📌 Por que os addons antigos deixaram de funcionar?
+## 📌 Why did legacy addons stop working?
 
-Os addons referenciados (`anima-o-pt-pt-addon-stremio` e `filme-series-e-novelas-portuguesas`) falharam devido a três causas críticas identificadas na nossa engenharia reversa:
+Previous addons (`anima-o-pt-pt-addon-stremio` and `filme-series-e-novelas-portuguesas`) failed due to three critical issues:
 
-1. **Bloqueio Judicial em Portugal (DNS RPZ / MAPiNET)**:
-   - Os domínios upstream originais (`tvparapobreskids.com` e `novelasportuguesas.com`) foram bloqueados judicialmente pelas operadoras portuguesas (MEO, NOS, Vodafone) no IP `13.39.171.53`, retornando **HTTP 451 (Unavailable For Legal Reasons)**.
-2. **Timeout Serverless na Vercel (10 segundos)**:
-   - Os scrapers antigos executavam loops síncronos de até 500 páginas HTML a cada requisição de catálogo. No plano gratuito da Vercel, as lambdas expiram em 10 segundos, causando `504 Gateway Timeout`.
-3. **Perda de Cache por Cold-Starts**:
-   - As variáveis globais de cache em memória eram limpas a cada arranque de função na Vercel, forçando novo scraping exaustivo a cada utilizador.
-
----
-
-## ✨ Como o GG Play PT resolveu tudo isso:
-
-* **Arquitetura de Catálogo Híbrida (0ms de latência)**:
-  - **Tier 1 (Seed Imediato)**: Base curada dos maiores clássicos infantis e do cinema português (O Rei Leão, Shrek, Toy Story, Nemo, Carros, Shin Chan, Balas & Bolinhos, Variações, etc.) com resposta instantânea e imune a quedas de upstream.
-  - **Tier 2 (Sincronização Dinâmica)**: Cache inteligente com deduplicação de pedidos em tempo real.
-* **Streams Rápidos HTTP / HLS em CDN Cloudflare**:
-  - Streams diretos de alta velocidade com áudio e dobragem verificada em **Português de Portugal (PT-PT)** em 4K, 1080p e 720p.
-* **Segurança Reforçada (Baseada no `stremio-http-addon`)**:
-  - **Proteção Anti-SSRF**: Bloqueio total de endereços privados (`127.0.0.1`, `10.0.0.0/8`, `192.168.0.0/16`, AWS/GCP `169.254.169.254`).
-  - **Assinatura Criptográfica HMAC-SHA256**: Endpoints de proxy exigem assinatura e expiração temporária, impedindo uso indevido como open-relay.
-  - **Sliding-Window Rate Limiting**: Proteção de tráfego por IP contra ataques de botnet e scraping abusivo.
-  - **Prevenção de Injeção CRLF**: Sanitização estrita de cabeçalhos e IDs do Stremio.
+1. **ISP DNS Blocking in Portugal (DNS RPZ / MAPiNET)**:
+   - Original upstream domains (`tvparapobreskids.com` and `novelasportuguesas.com`) were blocked by Portuguese ISPs (MEO, NOS, Vodafone) at IP `13.39.171.53`, returning **HTTP 451 (Unavailable For Legal Reasons)**.
+2. **Vercel Serverless Timeout (10 seconds)**:
+   - Legacy scrapers ran synchronous loops of up to 500 HTML pages per catalog request. On Vercel's free tier, serverless functions time out after 10 seconds, causing `504 Gateway Timeout`.
+3. **Cold-Start Cache Loss**:
+   - In-memory global cache variables were wiped on every Vercel cold start, forcing repeated full scrapes for every user.
 
 ---
 
-## 🚀 Como Executar Localmente
+## ✨ How GG Play PT solves this:
 
-### 1. Iniciar com 1 Clique (Windows)
-Basta dar **duplo clique** no ficheiro:
-* **`Iniciar-GG-Play.bat`** (ou `start.bat`)
+* **Hybrid Catalog Architecture (0ms latency)**:
+  - **Tier 1 (Instant Seed)**: Curated catalog of classic animated titles and Portuguese cinema (The Lion King, Shrek, Toy Story, Finding Nemo, Cars, Shin Chan, Balas & Bolinhos, Variações, etc.) with instant responses resilient to upstream outages.
+  - **Tier 2 (Dynamic Sync)**: Smart caching with real-time request deduplication.
+* **Fast HTTP / HLS Streams on Cloudflare CDN**:
+  - High-speed direct streams with verified **European Portuguese (PT-PT)** audio and dubbing in 4K, 1080p, and 720p.
+* **Hardened Security (Based on `stremio-http-addon`)**:
+  - **Anti-SSRF Protection**: Blocks private IP ranges (`127.0.0.1`, `10.0.0.0/8`, `192.168.0.0/16`, AWS/GCP `169.254.169.254`).
+  - **HMAC-SHA256 Cryptographic Signing**: Proxy endpoints require a signed token with temporary expiration, preventing open-relay abuse.
+  - **Sliding-Window Rate Limiting**: Per-IP traffic protection against botnets and abusive scraping.
+  - **CRLF Injection Prevention**: Strict sanitization of headers and Stremio IDs.
 
-O script:
-- Verifica se o Node.js está instalado.
-- Instala as dependências automaticamente se for a primeira vez.
-- Inicia o servidor local na porta 7000.
-- Abre automaticamente o navegador no Painel de Instalação (`http://127.0.0.1:7000`).
+---
 
-> 💡 **Dica:** Pode executar `Criar-Atalho-Ambiente-Trabalho.bat` para ter um ícone direto no seu Ambiente de Trabalho (Desktop)!
+## 🚀 Running Locally
 
-### 2. Iniciar pelo Terminal (Opcional)
+### 1. 1-Click Start (Windows)
+Double-click:
+* **`Iniciar-GG-Play.bat`** (or `start.bat`)
+
+The script will:
+- Check if Node.js is installed.
+- Automatically install dependencies on first run.
+- Start the local server on port 7000.
+- Automatically open the Installation Panel in your browser (`http://127.0.0.1:7000`).
+
+> 💡 **Tip:** You can run `Criar-Atalho-Ambiente-Trabalho.bat` to create a shortcut directly on your Desktop!
+
+### 2. Start via Terminal (Optional)
 ```bash
-# Instalar dependências
+# Install dependencies
 npm install
 
-# Executar testes
+# Run tests
 npm test
 
-# Iniciar servidor
+# Start server
 npm start
 ```
 
-Após iniciar:
-- **Painel Web de Instalação:** `http://127.0.0.1:7000`
+Once started:
+- **Web Installation Panel:** `http://127.0.0.1:7000`
 - **Manifest URL:** `http://127.0.0.1:7000/manifest.json`
-- **Instalar diretamente no Stremio:** `stremio://127.0.0.1:7000/manifest.json`
+- **Install directly in Stremio:** `stremio://127.0.0.1:7000/manifest.json`
 
 ---
 
-## ⚡ Como Fazer Deploy na Vercel (Gratuito)
+## ⚡ Deploy to Vercel (Free)
 
-O projeto já inclui `vercel.json` e `api/index.js` configurados para a plataforma Vercel:
+The project already includes `vercel.json` and `api/index.js` configured for Vercel:
 
-1. Instale a CLI da Vercel ou utilize o dashboard web:
+1. Install the Vercel CLI or use the web dashboard:
    ```bash
    npm i -g vercel
    vercel
    ```
-2. Após o deploy, o seu addon ficará acessível 24/7 no link fornecido pela Vercel:
-   `https://seu-projeto.vercel.app/manifest.json`
+2. After deploying, your addon will be available 24/7 at:
+   `https://your-project.vercel.app/manifest.json`
 
 ---
 
-## 📺 Como Instalar no Stremio (Smart TV, PC, Telemóvel)
+## 📺 How to Install in Stremio (Smart TV, PC, Mobile)
 
-1. Abra a aplicação do **Stremio**.
-2. Clique no ícone de puzzle 🧩 (**Addons**).
-3. Na barra de pesquisa no topo, cole o URL do seu manifest:
+1. Open the **Stremio** app.
+2. Click the puzzle icon 🧩 (**Addons**).
+3. In the top search bar, paste your manifest URL:
+   ```text
+   https://your-project.vercel.app/manifest.json
    ```
-   https://seu-projeto.vercel.app/manifest.json
-   ```
-4. Clique em **Instalar**!
+4. Click **Install**!
