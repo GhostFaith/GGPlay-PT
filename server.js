@@ -178,8 +178,8 @@ app.get('/stream/:type/:id.json', async (req, res) => {
       let origTitle = cleanTitle;
       if (cleanTitle.includes('/')) {
         const parts = cleanTitle.split('/').map(p => p.trim());
-        ptTitle = parts[0]; // Ex: "Caçadores de Dragões"
-        origTitle = parts[1] || parts[0]; // Ex: "Dragon Hunters"
+        ptTitle = parts[0]; // e.g. "Caçadores de Dragões"
+        origTitle = parts[1] || parts[0]; // e.g. "Dragon Hunters"
         cleanTitle = ptTitle;
       }
 
@@ -265,9 +265,9 @@ if (require.main === module) {
     console.log(`=======================================================`);
     console.log(`  ${manifest.name} v${manifest.version}`);
     console.log(`=======================================================`);
-    console.log(`  Painel Web:     http://127.0.0.1:${PORT}`);
+    console.log(`  Web Panel:      http://127.0.0.1:${PORT}`);
     console.log(`  Manifest URL:   http://127.0.0.1:${PORT}/manifest.json`);
-    console.log(`  Link Stremio:   stremio://127.0.0.1:${PORT}/manifest.json`);
+    console.log(`  Stremio Link:   stremio://127.0.0.1:${PORT}/manifest.json`);
     console.log(`=======================================================`);
   });
 }

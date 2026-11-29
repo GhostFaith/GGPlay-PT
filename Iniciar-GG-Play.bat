@@ -8,23 +8,23 @@ echo   GG Play PT - Stremio Addon PT-PT
 echo ====================================================
 echo.
 
-REM 1. Verificar Node.js
+REM 1. Check Node.js
 where node >nul 2>nul
 if %errorlevel% neq 0 (
-    echo [ERRO] O Node.js nao foi encontrado no seu computador!
-    echo Por favor instale o Node.js a partir de: https://nodejs.org/
+    echo [ERROR] Node.js was not found on your computer!
+    echo Please install Node.js from: https://nodejs.org/
     echo.
     pause
     popd
     exit /b 1
 )
 
-REM 2. Verificar dependencias
+REM 2. Check dependencies
 if not exist "node_modules" (
-    echo [INFO] A instalar modulos necessarios...
+    echo [INFO] Installing required modules...
     call npm install
     if %errorlevel% neq 0 (
-        echo [ERRO] Falha ao instalar modulos.
+        echo [ERROR] Failed to install modules.
         pause
         popd
         exit /b 1
@@ -32,23 +32,23 @@ if not exist "node_modules" (
     echo.
 )
 
-REM 3. Abrir o navegador automaticamente
+REM 3. Open the browser automatically
 start "" cmd /c "timeout /t 2 >nul & start http://127.0.0.1:7000"
 
-REM 4. Informacoes de conexao
-echo [OK] Servidor iniciado com sucesso!
-echo Painel Web:     http://127.0.0.1:7000
+REM 4. Connection information
+echo [OK] Server started successfully!
+echo Web Panel:      http://127.0.0.1:7000
 echo Manifest URL:   http://127.0.0.1:7000/manifest.json
 echo.
-echo Para fechar o servidor, feche esta janela.
+echo To stop the server, close this window.
 echo ====================================================
 echo.
 
-REM 5. Iniciar o servidor Node.js
+REM 5. Start the Node.js server
 node server.js
 if %errorlevel% neq 0 (
     echo.
-    echo [AVISO] O servidor foi encerrado.
+    echo [WARNING] The server has stopped.
     pause
 )
 popd
