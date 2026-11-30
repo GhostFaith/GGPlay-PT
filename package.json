@@ -20,7 +20,7 @@
     "http-streams",
     "hls"
   ],
-  "author": "Ghost-Faith",
+  "author": "GhostFaith",
   "license": "MIT",
   "engines": {
     "node": ">=18.0.0"
